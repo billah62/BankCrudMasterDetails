@@ -1,0 +1,106 @@
+﻿@model PagedList<BankCrudMigration.Models.Customer>
+
+@{
+    ViewBag.Title = "Index";
+}
+@using PagedList.Mvc;
+@using PagedList;
+
+<h2>Index</h2>
+
+@using (Html.BeginForm("Index", "Bank", FormMethod.Get))
+{
+    <div class="form-group">
+        @Html.TextBox("search", Request.QueryString["search"], new { @class = "form-control", placeholder = "Search by Customer Name" })
+    </div>
+    <button type="submit" class="btn btn-dark">Search</button>
+}
+<p>
+    @Html.ActionLink("Create New", "Create", null, new { @class = "btn btn-primary crBtn my-3 px-4" })
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.First().cust_id)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.First().cust_name)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.First().age)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.First().dateOfBirth)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.First().isStudent)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.First().picture)
+        </th>
+    </tr>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.cust_id)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.cust_name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.age)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.dateOfBirth)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.isStudent)
+            </td>
+            <td>
+                <img src="@item.picture" height="120" width="120" class="rounded-img" />
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>@Html.Label("Account id")</th>
+                            <th>@Html.Label("Account type")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var acc in item.Transactions)
+                        {
+                            <tr>
+                                <td>@Html.DisplayFor(s => acc.Account.acc_id)</td>
+                                <td>@Html.DisplayFor(s => acc.Account.acc_type)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <button class="btn btn-warning edBtn" type="button" data-id="@item.cust_id">Edit</button>
+                <button class="btn btn-danger text-white">@Html.ActionLink("Delete", "Delete", new { id = item.cust_id})</button> 
+            </td>
+        </tr>
+    }
+</table>
+<section class="mcon" style="display:none;">
+    <div class="mbod p-5">
+        <div class="macon"></div>
+        <div class="modal-footer">
+            <button class="btn btn-danger clbtn">Close</button>
+        </div>
+    </div>
+</section>
+
+<section class="d-flex justify-content-center" id="pcon">
+    <div class="pagination">
+        @Html.PagedListPager(Model, id => Url.Action("Index", new { id }))
+    </div>
+</section>

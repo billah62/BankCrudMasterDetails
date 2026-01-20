@@ -1,0 +1,73 @@
+﻿
+@model BankCrudMigration.ViewModel.CustomerVM
+
+@{
+    ViewBag.Title = "Create";
+}
+@using (Ajax.BeginForm("Create", "Bank", null, new AjaxOptions { HttpMethod = "POST", OnSuccess = "", OnFailure = "" }, new { enctype = "multipart/form-data" }))
+{
+    <div class="row">
+        <div class="col-6">
+            @Html.LabelFor(model => model.cust_name)
+            @Html.TextBoxFor(model => model.cust_name, new { @class = "form-control", type = "text" })
+        </div>
+        <div class="col-6">
+            @Html.LabelFor(model => model.age, htmlAttributes: new { @class = "control-label col-md-2" })
+            @Html.TextBoxFor(model => model.age, new { @class = "form-control", type = "number" })
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-6">
+            @Html.LabelFor(model => model.dateOfBirth, htmlAttributes: new { @class = "control-label col-md-2" })
+            @Html.TextBoxFor(model => model.dateOfBirth, new { @class = "form-control", type = "date" })
+        </div>
+        <div class="col-3">
+            @Html.LabelFor(model => model.isStudent, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-3">
+                @Html.CheckBox("isStudent")
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        @Html.LabelFor(model => model.picture, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-12">
+            @Html.TextBoxFor(model => model.pictureFile, new { @class = "form-control", type = "file" })
+        </div>
+    </div><br/>
+    <div class="row">
+        <div class="col-2">
+            @Html.ActionLink("AddMore", "", null, new { id = "accType", @class = "btn btn-success" })
+           </div>
+            <div class="col-10">
+                <div id="append">
+                    @Html.Action("AccType", "Bank")
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </div>
+        }
+        <div>
+            @Html.ActionLink("Back to List", "Index")
+        </div>
+        <script>
+            $(document).ready(() => {
+                $("#accType").click((e) => {
+                    e.preventDefault();
+                    $.ajax({
+                        url: "/Bank/AccType",
+                        type: "get",
+                        success: (s) => {
+                            $("#append").append(s);
+                        }
+                    });
+                });
+                $(document).on("click", "#remove", (e) => {
+                    e.preventDefault();
+                    $(e.currentTarget).closest("#rc").remove();
+                });
+            });
+        </script>

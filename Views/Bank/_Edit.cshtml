@@ -1,0 +1,80 @@
+﻿@model BankCrudMigration.ViewModel.CustomerVM
+@{
+    ViewBag.Title = "Edit";
+    var listAcc = ViewBag.Account == null ? new List<BankCrudMigration.Models.Account>() : (List<BankCrudMigration.Models.Account>)ViewBag.Account;
+}
+@using (@Html.BeginForm("Edit", "Bank", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    <div class="form-horizontal">
+        @Html.HiddenFor(a => a.cust_id)
+        <div class="row">
+            <div class="col-6">
+                @Html.LabelFor(model => model.cust_name)
+                @Html.EditorFor(model => model.cust_name, new { @class = "form-control", type = "text" })
+            </div>
+            <div class="col-6">
+                @Html.LabelFor(model => model.age, htmlAttributes: new { @class = "control-label col-md-2" })
+                @Html.TextBoxFor(model => model.age, new { @class = "form-control", type = "number" })
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6">
+                @Html.LabelFor(model => model.dateOfBirth, htmlAttributes: new { @class = "control-label col-md-2" })
+                @Html.TextBox("dateOfBirth", Model.dateOfBirth.ToString("yyy-MM-dd"), new { @class = "form-control", type = "date" })
+            </div>
+            <div class="col-3">
+                @Html.LabelFor(model => model.isStudent, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div />
+                @Html.CheckBox("isStudent")
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6">
+                @Html.LabelFor(model => model.picture, htmlAttributes: new { @class = "control-label col-md-2" })
+                @Html.TextBoxFor(model => model.pictureFile, new { @class = "form-control", type = "file" })
+                <img src="@Model.picture" width="100" height="100" />
+                <div />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-2">
+                @Html.ActionLink("AddMore", "", null, new { id = "accType", @class = "btn btn-success" })
+            </div>
+            <div class="col-10">
+                <div id="append">
+                    @foreach (var i in Model.Transactions)
+                    {
+                        @Html.Action("AccType", "Bank", new { id = i.acc_id })
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </div>
+    </div>
+}
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>
+
+<script>
+    $(document).ready(() => {
+        $("#accType").click((e) => {
+            e.preventDefault();
+            $.ajax({
+                url: "/Bank/AccType",
+                type: "get",
+                success: (s) => {
+                    $("#append").append(s);
+                }
+            });
+        });
+        $(document).on("click", "#remove", (e) => {
+            e.preventDefault();
+            $(e.currentTarget).closest("#rc").remove();
+        });
+    });
+</script>

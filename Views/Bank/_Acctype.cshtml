@@ -1,0 +1,13 @@
+﻿@model BankCrudMigration.Models.Account
+<div id="rc">
+    <div class="row">
+        <div class="col-3">
+            @Html.DropDownListFor(s => s.acc_id, ViewBag.account as SelectList, "Type")
+        </div>
+        <div class="col-3">
+            <div class="btn-danger">
+                <button type="button" id="remove">Remove</button>
+            </div>
+        </div>
+    </div>
+</div>
